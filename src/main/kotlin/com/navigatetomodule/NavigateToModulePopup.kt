@@ -236,8 +236,21 @@ class NavigateToModulePopup(private val project: Project) {
         val query = searchField.text.trim().lowercase()
 
         val modules = moduleManager.modules
-            .filter { it.name.lowercase().contains(query) }
-            .map { ModuleNavigationItem(it) }
+            .map { it.name }
+            .filter { it.lowercase().contains(query) }
+            .sortedWith(compareBy<String> {
+                val name = it.lowercase()
+                when {
+                    name.startsWith(query) -> 0
+                    name.contains("-$query") -> 1
+                    else -> 2
+                }
+            })
+            .map { name ->
+                ModuleNavigationItem(
+                    moduleManager.modules.first { it.name == name }
+                )
+            }
 
         resultsList.setListData(modules.toTypedArray())
 

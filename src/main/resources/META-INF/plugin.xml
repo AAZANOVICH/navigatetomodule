@@ -1,6 +1,7 @@
 <idea-plugin>
     <id>com.navigatetomodule</id>
     <name>Navigate to Module</name>
+    <idea-version since-build="251"/>
     <vendor email="felipekunzler@gmail.com" url="https://github.com/felipekunzler">Felipe Kunzler</vendor>
 
     <description><![CDATA[

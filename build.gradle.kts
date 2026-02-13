@@ -1,6 +1,6 @@
 plugins {
-    id("org.jetbrains.intellij") version "1.17.2"
-    kotlin("jvm") version "1.9.22"
+    id("org.jetbrains.intellij.platform") version "2.11.0"
+    kotlin("jvm") version "2.0.21"
 }
 
 group = "com.navigatetomodule"
@@ -8,22 +8,22 @@ version = "0.2-dev"
 
 repositories {
     mavenCentral()
+    intellijPlatform { defaultRepositories() }
 }
 
-intellij {
-    version.set("2023.3")
-    type.set("IC")
-}
-
-tasks {
-
-
-    buildSearchableOptions {
-        enabled = false
+dependencies {
+    intellijPlatform {
+        intellijIdeaCommunity("2025.1")
+        instrumentationTools()
     }
+}
 
-    patchPluginXml {
-        sinceBuild.set("233")
-        untilBuild.set("253.*")
+kotlin {
+    jvmToolchain(21)
+}
+
+java {
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(21))
     }
 }
