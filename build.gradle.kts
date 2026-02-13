@@ -10,26 +10,20 @@ repositories {
     mavenCentral()
 }
 
-dependencies {
-    implementation(kotlin("stdlib"))
-}
-
 intellij {
     version.set("2023.3")
     type.set("IC")
 }
 
 tasks {
-    withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile> {
-        kotlinOptions.jvmTarget = "17"
-    }
 
-    withType<JavaCompile> {
-        sourceCompatibility = "17"
-        targetCompatibility = "17"
+
+    buildSearchableOptions {
+        enabled = false
     }
 
     patchPluginXml {
         sinceBuild.set("233")
+        untilBuild.set("253.*")
     }
 }
